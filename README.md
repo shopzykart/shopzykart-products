@@ -1,24 +1,36 @@
-# shopzykart-products
-ShopzyKart curates eye-catching, viral gadgets and futuristic tech for teens and young adults across India. From RC toys and LED spark swords to unique gifts — we turn everyday moments into something exciting and gift-worthy. Free shipping on all orders.
-# ShopzyKart — Trending Gadgets & RC Toys India
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-ShopzyKart curates the coolest RC toys, LED gadgets, spark swords 
-and unique tech gifts for teens and young adults across India.
+## Getting Started
 
-## Our Products
+First, run the development server:
 
-- Fighter Jet Drone Toy — 2-in-1 RC plane drone with LED lights and 360° stunts
-- LED Spark Sword — Real firestone sparks on draw, glowing blade
-- Automatic Coffee Mixer Mug — Self stirring mug with one touch mixing
-- 3D Hologram Projector — Floating holographic display fan
-- Tulip Mirror Lamp — LED floral mirror night light
-- Panda Silicone Night Light — Soft glow kids bedroom lamp
-- Kinetic Sandscape Art Frame — Moving sand desktop art piece
-- Retro TV Tissue Box — Vintage television shaped tissue holder
-- More drops every week
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
 
-## Shop Now
-Visit us at: https://shopzykart.com
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-## Free Shipping
-Free shipping on all orders across India.
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+
+## Learn More
+
+To learn more about Next.js, take a look at the following resources:
+
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
