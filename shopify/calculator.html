@@ -1,0 +1,395 @@
+<!-- ============================================================= -->
+<!-- INDIAN ECOMMERCE PROFIT & ROAS CALCULATOR                     -->
+<!-- Paste this ENTIRE block into a Shopify Page (Show HTML / <>)  -->
+<!-- Everything is self-contained: no external files needed.       -->
+<!-- ============================================================= -->
+<div id="iec-calc">
+  <style>
+    /* All styles scoped under #iec-calc so they don't affect your theme */
+    #iec-calc *{box-sizing:border-box;margin:0;padding:0}
+    #iec-calc{--bg:#ffffff;--fg:#0f172a;--card:#ffffff;--border:#e2e8f0;--muted:#f1f5f9;--mutfg:#64748b;--primary:#6366f1;--green:#16a34a;--yellow:#ca8a04;--red:#dc2626;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg);
+      max-width:1200px;margin:0 auto;padding:16px;line-height:1.4;font-size:14px}
+    #iec-calc h2{font-size:28px;font-weight:800;text-align:center;margin-bottom:4px}
+    #iec-calc .iec-sub{text-align:center;color:var(--mutfg);margin-bottom:24px;font-size:14px}
+    #iec-calc .iec-grad{background:linear-gradient(90deg,#6366f1,#a855f7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    #iec-calc .iec-layout{display:grid;grid-template-columns:360px 1fr;gap:20px}
+    @media(max-width:860px){#iec-calc .iec-layout{grid-template-columns:1fr}}
+    #iec-calc .iec-panel{display:flex;flex-direction:column;gap:12px}
+    #iec-calc .iec-section{border:1px solid var(--border);border-radius:12px;background:var(--card);overflow:hidden}
+    #iec-calc .iec-sechead{padding:12px 16px;font-weight:700;font-size:14px;background:var(--muted)}
+    #iec-calc .iec-secbody{padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    #iec-calc .iec-field{display:flex;flex-direction:column;gap:4px}
+    #iec-calc .iec-field.iec-full{grid-column:1 / -1}
+    #iec-calc .iec-field label{font-size:11px;font-weight:600;color:var(--mutfg);text-transform:uppercase;letter-spacing:.03em}
+    #iec-calc .iec-inwrap{display:flex;align-items:center;border:1px solid var(--border);border-radius:8px;background:var(--bg);overflow:hidden}
+    #iec-calc .iec-inwrap:focus-within{outline:2px solid var(--primary);outline-offset:-1px}
+    #iec-calc .iec-inwrap span{padding:0 8px;color:var(--mutfg);font-size:13px;flex-shrink:0}
+    #iec-calc .iec-inwrap input,#iec-calc select{width:100%;border:none;background:transparent;padding:9px 10px;font-size:14px;font-weight:500;color:var(--fg);outline:none}
+    #iec-calc select{border:1px solid var(--border);border-radius:8px;cursor:pointer}
+    #iec-calc input[type=number]::-webkit-outer-spin-button,#iec-calc input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+    #iec-calc .iec-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+    #iec-calc .iec-tab{padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:var(--muted);color:var(--mutfg)}
+    #iec-calc .iec-tab.iec-on{background:var(--primary);color:#fff}
+    #iec-calc .iec-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+    @media(max-width:600px){#iec-calc .iec-cards{grid-template-columns:repeat(2,1fr)}}
+    #iec-calc .iec-card{border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--card)}
+    #iec-calc .iec-card.g{border-color:#16a34a55;background:#16a34a0d}
+    #iec-calc .iec-card.y{border-color:#ca8a0455;background:#ca8a040d}
+    #iec-calc .iec-card.r{border-color:#dc262655;background:#dc26260d}
+    #iec-calc .iec-card .iec-lbl{font-size:11px;font-weight:600;color:var(--mutfg);text-transform:uppercase;letter-spacing:.03em}
+    #iec-calc .iec-card .iec-val{font-size:22px;font-weight:800;margin-top:4px}
+    #iec-calc .iec-card .iec-st{font-size:11px;color:var(--mutfg);margin-top:2px}
+    #iec-calc .iec-h3{font-size:12px;font-weight:700;color:var(--mutfg);text-transform:uppercase;letter-spacing:.05em;margin:20px 0 10px}
+    #iec-calc .iec-box{border:1px solid var(--border);border-radius:12px;background:var(--card);padding:16px}
+    #iec-calc .iec-gauges{display:flex;justify-content:space-around;flex-wrap:wrap;gap:16px}
+    #iec-calc .iec-gauge{text-align:center}
+    #iec-calc .iec-gauge .gl{font-size:12px;color:var(--mutfg);margin-top:4px}
+    #iec-calc .iec-bar{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+    #iec-calc .iec-bar .bl{font-size:12px;color:var(--mutfg);flex:1}
+    #iec-calc .iec-bar .bt{flex:1;height:8px;background:var(--muted);border-radius:4px;overflow:hidden}
+    #iec-calc .iec-bar .bf{height:100%;background:#6366f199;border-radius:4px}
+    #iec-calc .iec-bar .bv{font-size:12px;font-weight:600;width:90px;text-align:right}
+    #iec-calc .iec-fun{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+    #iec-calc .iec-fun .fl{font-size:12px;color:var(--mutfg);width:90px;flex-shrink:0}
+    #iec-calc .iec-fun .ft{flex:1;height:26px;background:var(--muted);border-radius:13px;overflow:hidden}
+    #iec-calc .iec-fun .ff{height:100%;border-radius:13px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-size:11px;font-weight:700}
+    #iec-calc .iec-fun .fp{font-size:11px;color:var(--mutfg);width:48px;text-align:right;flex-shrink:0}
+    #iec-calc .iec-rec{border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px}
+    #iec-calc .iec-rec.critical{border-color:#dc262655;background:#dc26260d}
+    #iec-calc .iec-rec.warning{border-color:#ca8a0455;background:#ca8a040d}
+    #iec-calc .iec-rec.success{border-color:#16a34a55;background:#16a34a0d}
+    #iec-calc .iec-rec .rt{font-weight:700;font-size:14px;margin-bottom:4px}
+    #iec-calc .iec-rec.critical .rt{color:var(--red)}
+    #iec-calc .iec-rec.warning .rt{color:var(--yellow)}
+    #iec-calc .iec-rec.success .rt{color:var(--green)}
+    #iec-calc .iec-rec .rd{font-size:12px;color:var(--fg);opacity:.85;margin-bottom:6px}
+    #iec-calc .iec-rec .ra{font-size:12px;font-weight:600}
+    #iec-calc .iec-summary{border:1px solid var(--border);border-radius:12px;background:var(--card);padding:16px;margin-bottom:16px}
+    #iec-calc .iec-slider{margin-bottom:16px}
+    #iec-calc .iec-slider .sh{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:4px}
+    #iec-calc .iec-slider .sh span{color:var(--primary)}
+    #iec-calc .iec-slider input[type=range]{width:100%;accent-color:var(--primary)}
+    #iec-calc .iec-slider .sd{font-size:11px;color:var(--mutfg);margin-top:2px}
+    #iec-calc .iec-simout{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border:1px solid #6366f155;background:#6366f10d;border-radius:12px;padding:16px;margin-top:16px;text-align:center}
+    #iec-calc .iec-simout .so{font-size:11px;color:var(--mutfg)}
+    #iec-calc .iec-simout .sv{font-size:20px;font-weight:800;color:var(--primary)}
+    #iec-calc .iec-reset{font-size:12px;color:var(--mutfg);cursor:pointer;background:none;border:none;text-decoration:underline}
+    #iec-calc .iec-foot{text-align:center;color:var(--mutfg);font-size:11px;margin-top:24px;padding-top:16px;border-top:1px solid var(--border)}
+  </style>
+
+  <h2>Indian Ecommerce <span class="iec-grad">Profit &amp; ROAS</span> Calculator</h2>
+  <p class="iec-sub">Calculate profitability, break-even ROAS, CPA &amp; get recommendations for your D2C store.</p>
+
+  <div class="iec-layout">
+    <!-- INPUTS -->
+    <div class="iec-panel">
+      <div class="iec-section">
+        <div class="iec-sechead">📦 Product Details</div>
+        <div class="iec-secbody">
+          <div class="iec-field"><label>Selling Price</label><div class="iec-inwrap"><span>₹</span><input type="number" id="sellingPrice" value="999"></div></div>
+          <div class="iec-field"><label>Product Cost</label><div class="iec-inwrap"><span>₹</span><input type="number" id="productCost" value="250"></div></div>
+          <div class="iec-field iec-full"><label>Quantity Sold</label><div class="iec-inwrap"><input type="number" id="quantitySold" value="100"></div></div>
+        </div>
+      </div>
+      <div class="iec-section">
+        <div class="iec-sechead">🚚 Shipping &amp; Returns</div>
+        <div class="iec-secbody">
+          <div class="iec-field"><label>Shipping/Order</label><div class="iec-inwrap"><span>₹</span><input type="number" id="shippingCostPerOrder" value="80"></div></div>
+          <div class="iec-field"><label>COD Charges</label><div class="iec-inwrap"><span>₹</span><input type="number" id="codCharges" value="35"></div></div>
+          <div class="iec-field iec-full"><label>RTO Rate</label><div class="iec-inwrap"><input type="number" id="rtoRate" value="20" step="0.5"><span>%</span></div></div>
+        </div>
+      </div>
+      <div class="iec-section">
+        <div class="iec-sechead">💳 Payment Gateway</div>
+        <div class="iec-secbody">
+          <div class="iec-field iec-full"><label>Gateway</label>
+            <select id="gatewayType">
+              <option value="razorpay">Razorpay (2%)</option>
+              <option value="cashfree">Cashfree (1.75%)</option>
+              <option value="payu">PayU (2%)</option>
+              <option value="custom">Custom</option>
+            </select>
+          </div>
+          <div class="iec-field"><label>Gateway Fee</label><div class="iec-inwrap"><input type="number" id="gatewayFeePercent" value="2" step="0.1"><span>%</span></div></div>
+          <div class="iec-field"><label>GST on Fee</label><div class="iec-inwrap"><input type="number" id="gstOnGatewayFees" value="18" step="0.5"><span>%</span></div></div>
+        </div>
+      </div>
+      <div class="iec-section">
+        <div class="iec-sechead">📣 Advertising</div>
+        <div class="iec-secbody">
+          <div class="iec-field iec-full"><label>Total Ad Spend</label><div class="iec-inwrap"><span>₹</span><input type="number" id="totalAdSpend" value="15000"></div></div>
+          <div class="iec-field"><label>Impressions</label><div class="iec-inwrap"><input type="number" id="impressions" value="100000"></div></div>
+          <div class="iec-field"><label>Clicks</label><div class="iec-inwrap"><input type="number" id="clicks" value="2000"></div></div>
+          <div class="iec-field"><label>Add To Carts</label><div class="iec-inwrap"><input type="number" id="addToCarts" value="400"></div></div>
+          <div class="iec-field"><label>Checkouts</label><div class="iec-inwrap"><input type="number" id="initiateCheckouts" value="200"></div></div>
+          <div class="iec-field iec-full"><label>Purchases</label><div class="iec-inwrap"><input type="number" id="purchases" value="100"></div></div>
+        </div>
+      </div>
+      <div class="iec-section">
+        <div class="iec-sechead">🏪 Store Metrics</div>
+        <div class="iec-secbody">
+          <div class="iec-field"><label>Conversion Rate</label><div class="iec-inwrap"><input type="number" id="conversionRate" value="2" step="0.1"><span>%</span></div></div>
+          <div class="iec-field"><label>AOV Override</label><div class="iec-inwrap"><span>₹</span><input type="number" id="aovOverride" value="0"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div>
+      <div class="iec-tabs">
+        <button class="iec-tab iec-on" data-tab="results">Results</button>
+        <button class="iec-tab" data-tab="charts">Charts</button>
+        <button class="iec-tab" data-tab="ai">AI Analyst</button>
+        <button class="iec-tab" data-tab="sim">Simulator</button>
+      </div>
+      <div id="iec-tab-results"></div>
+      <div id="iec-tab-charts" style="display:none"></div>
+      <div id="iec-tab-ai" style="display:none"></div>
+      <div id="iec-tab-sim" style="display:none"></div>
+    </div>
+  </div>
+
+  <div class="iec-foot">Free tool for Indian ecommerce sellers. Supports Shopify, WooCommerce, Meesho, Amazon India &amp; all D2C brands.</div>
+</div>
+
+<script>
+(function(){
+  var root=document.getElementById('iec-calc');
+  var GATEWAY_FEES={cashfree:1.75,razorpay:2.0,payu:2.0,custom:2.0};
+  var simState={cr:0,aov:0,cpc:0,ctr:0,ship:0};
+  var activeTab='results';
+
+  function gv(id){var el=root.querySelector('#'+id);return el?parseFloat(el.value)||0:0;}
+  function gs(id){var el=root.querySelector('#'+id);return el?el.value:'';}
+  function fmt(v,d){if(d===undefined)d=2;return new Intl.NumberFormat('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d}).format(isFinite(v)?v:0);}
+  function cur(v){return '₹'+fmt(v);}
+
+  function getInputs(){
+    return {
+      sellingPrice:gv('sellingPrice'),productCost:gv('productCost'),quantitySold:gv('quantitySold'),
+      shippingCostPerOrder:gv('shippingCostPerOrder'),codCharges:gv('codCharges'),rtoRate:gv('rtoRate'),
+      gatewayType:gs('gatewayType'),gatewayFeePercent:gv('gatewayFeePercent'),gstOnGatewayFees:gv('gstOnGatewayFees'),
+      totalAdSpend:gv('totalAdSpend'),impressions:gv('impressions'),clicks:gv('clicks'),
+      addToCarts:gv('addToCarts'),initiateCheckouts:gv('initiateCheckouts'),purchases:gv('purchases'),
+      conversionRate:gv('conversionRate'),aovOverride:gv('aovOverride')
+    };
+  }
+
+  function calculate(i){
+    var fee=i.gatewayType==='custom'?i.gatewayFeePercent:GATEWAY_FEES[i.gatewayType];
+    var aov=i.aovOverride>0?i.aovOverride:i.sellingPrice;
+    var qty=i.quantitySold>0?i.quantitySold:1;
+    var grossRevenue=aov*qty;
+    var netRevenue=grossRevenue-grossRevenue*(i.rtoRate/100);
+    var cogs=i.productCost*qty;
+    var shippingCosts=i.shippingCostPerOrder*qty;
+    var codCosts=i.codCharges*qty;
+    var gatewayFees=netRevenue*(fee/100);
+    var gstFees=gatewayFees*(i.gstOnGatewayFees/100);
+    var advertisingCosts=i.totalAdSpend;
+    var rtoOrders=qty*(i.rtoRate/100);
+    var rtoLosses=rtoOrders*(i.productCost+i.shippingCostPerOrder);
+    var totalCosts=cogs+shippingCosts+codCosts+gatewayFees+gstFees+advertisingCosts+rtoLosses;
+    var grossProfit=grossRevenue-cogs-shippingCosts-codCosts;
+    var netProfit=netRevenue-totalCosts;
+    var profitMarginPercent=netRevenue>0?(netProfit/netRevenue)*100:0;
+    var variableCosts=cogs+shippingCosts+codCosts+gatewayFees+gstFees;
+    var contributionMarginPercent=netRevenue>0?((netRevenue-variableCosts)/netRevenue)*100:0;
+    var netProfitPerOrder=netProfit/qty;
+    var cpc=i.clicks>0?i.totalAdSpend/i.clicks:0;
+    var cpm=i.impressions>0?(i.totalAdSpend/i.impressions)*1000:0;
+    var ctr=i.impressions>0?(i.clicks/i.impressions)*100:0;
+    var purchasesCount=i.purchases>0?i.purchases:qty;
+    var cpa=purchasesCount>0?i.totalAdSpend/purchasesCount:0;
+    var roas=i.totalAdSpend>0?grossRevenue/i.totalAdSpend:0;
+    var mer=i.totalAdSpend>0?netRevenue/i.totalAdSpend:0;
+    var costPerAddToCart=i.addToCarts>0?i.totalAdSpend/i.addToCarts:0;
+    var costPerCheckout=i.initiateCheckouts>0?i.totalAdSpend/i.initiateCheckouts:0;
+    var nonAdCosts=cogs+shippingCosts+codCosts+gatewayFees+gstFees+rtoLosses;
+    var breakEvenROAS=grossRevenue>0&&(grossRevenue-nonAdCosts)!==0?grossRevenue/(grossRevenue-nonAdCosts):0;
+    var breakEvenCPA=aov>0?aov*(contributionMarginPercent/100):0;
+    var convRate=i.conversionRate>0?i.conversionRate/100:0.02;
+    var breakEvenCPC=breakEvenCPA*convRate;
+    var maxAffordableCPM=breakEvenCPC>0&&ctr>0?breakEvenCPC*(ctr/100)*1000:0;
+    var roasScore=Math.min(100,Math.max(0,((roas-breakEvenROAS)/breakEvenROAS)*50+50));
+    var profitabilityScore=Math.min(100,Math.max(0,profitMarginPercent*3.33));
+    var ctrScore=Math.min(100,ctr*20);
+    var conversionScore=Math.min(100,i.conversionRate*10);
+    var storeHealthScore=(ctrScore+conversionScore+profitabilityScore)/3;
+    return {grossRevenue:grossRevenue,netRevenue:netRevenue,cogs:cogs,shippingCosts:shippingCosts,codCosts:codCosts,
+      gatewayFees:gatewayFees,gstFees:gstFees,advertisingCosts:advertisingCosts,rtoLosses:rtoLosses,totalCosts:totalCosts,
+      grossProfit:grossProfit,netProfit:netProfit,profitMarginPercent:profitMarginPercent,contributionMarginPercent:contributionMarginPercent,
+      netProfitPerOrder:netProfitPerOrder,cpc:cpc,cpm:cpm,ctr:ctr,cpa:cpa,roas:roas,mer:mer,
+      costPerAddToCart:costPerAddToCart,costPerCheckout:costPerCheckout,breakEvenROAS:breakEvenROAS,breakEvenCPA:breakEvenCPA,
+      breakEvenCPC:breakEvenCPC,maxAffordableCPM:maxAffordableCPM,
+      roasScore:isNaN(roasScore)?0:roasScore,profitabilityScore:isNaN(profitabilityScore)?0:profitabilityScore,
+      storeHealthScore:isNaN(storeHealthScore)?0:storeHealthScore,effectiveAOV:aov};
+  }
+
+  function card(lbl,val,st,cls){return '<div class="iec-card '+(cls||'')+'"><div class="iec-lbl">'+lbl+'</div><div class="iec-val">'+val+'</div>'+(st?'<div class="iec-st">'+st+'</div>':'')+'</div>';}
+
+  function renderResults(r){
+    var roasCls=r.roas<r.breakEvenROAS?'r':r.roas<r.breakEvenROAS*1.3?'y':'g';
+    var marCls=r.profitMarginPercent<10?'r':r.profitMarginPercent<20?'y':'g';
+    var prCls=r.netProfit<0?'r':r.netProfit<5000?'y':'g';
+    var h='<div class="iec-cards">';
+    h+=card('Net Revenue',cur(r.netRevenue),'Gross: '+cur(r.grossRevenue),'');
+    h+=card('Net Profit',cur(r.netProfit),'Per order: '+cur(r.netProfitPerOrder),prCls);
+    h+=card('Profit Margin',fmt(r.profitMarginPercent,1)+'%','Contribution: '+fmt(r.contributionMarginPercent,1)+'%',marCls);
+    h+=card('ROAS',fmt(r.roas,2)+'x','Break-even: '+fmt(r.breakEvenROAS,2)+'x',roasCls);
+    h+=card('CPA',cur(r.cpa),'B/E CPA: '+cur(r.breakEvenCPA),r.cpa<=r.breakEvenCPA?'g':'r');
+    h+=card('MER',fmt(r.mer,2)+'x','Marketing Efficiency',r.mer>=3?'g':r.mer>=2?'y':'r');
+    h+='</div>';
+    h+='<div class="iec-h3">Advertising Metrics</div><div class="iec-cards" style="grid-template-columns:repeat(4,1fr)">';
+    h+=card('CTR',fmt(r.ctr,2)+'%','',r.ctr>=1.5?'g':r.ctr>=1?'y':'r');
+    h+=card('CPC',cur(r.cpc),'B/E: '+cur(r.breakEvenCPC),r.cpc<=r.breakEvenCPC?'g':'r');
+    h+=card('CPM',cur(r.cpm),'Max: '+cur(r.maxAffordableCPM),'');
+    h+=card('Cost/Cart',cur(r.costPerAddToCart),'Checkout: '+cur(r.costPerCheckout),'');
+    h+='</div>';
+    h+='<div class="iec-h3">Break-Even Metrics</div><div class="iec-cards" style="grid-template-columns:repeat(4,1fr)">';
+    h+=card('B/E ROAS',fmt(r.breakEvenROAS,2)+'x','','');
+    h+=card('B/E CPA',cur(r.breakEvenCPA),'','');
+    h+=card('B/E CPC',cur(r.breakEvenCPC),'','');
+    h+=card('Max CPM',cur(r.maxAffordableCPM),'','');
+    h+='</div>';
+    h+='<div class="iec-h3">Performance Scores</div><div class="iec-box"><div class="iec-gauges">';
+    h+=gauge('ROAS Score',r.roasScore)+gauge('Profitability',r.profitabilityScore)+gauge('Store Health',r.storeHealthScore);
+    h+='</div></div>';
+    h+='<div class="iec-h3">Cost Breakdown</div><div class="iec-box">';
+    var costs=[['Product Cost (COGS)',r.cogs],['Shipping',r.shippingCosts],['COD Charges',r.codCosts],['Gateway Fees',r.gatewayFees],['GST on Fees',r.gstFees],['Advertising',r.advertisingCosts],['RTO Losses',r.rtoLosses]];
+    costs.forEach(function(c){var w=r.grossRevenue>0?Math.min(100,(c[1]/r.grossRevenue)*100):0;
+      h+='<div class="iec-bar"><span class="bl">'+c[0]+'</span><div class="bt"><div class="bf" style="width:'+w+'%"></div></div><span class="bv">'+cur(c[1])+'</span></div>';});
+    h+='<div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:8px;margin-top:4px;font-weight:700;font-size:12px"><span>Total Costs</span><span>'+cur(r.totalCosts)+'</span></div>';
+    h+='</div>';
+    root.querySelector('#iec-tab-results').innerHTML=h;
+  }
+
+  function gauge(lbl,score){
+    var pct=Math.min(100,Math.max(0,score));
+    var color=pct>=70?'#16a34a':pct>=40?'#ca8a04':'#dc2626';
+    var r=36,circ=2*Math.PI*r,dash=(pct/100)*circ;
+    return '<div class="iec-gauge"><svg width="90" height="90" viewBox="0 0 96 96">'+
+      '<circle cx="48" cy="48" r="36" fill="none" stroke="#e2e8f0" stroke-width="8"/>'+
+      '<circle cx="48" cy="48" r="36" fill="none" stroke="'+color+'" stroke-width="8" stroke-dasharray="'+dash+' '+circ+'" stroke-linecap="round" transform="rotate(-90 48 48)"/>'+
+      '<text x="48" y="54" text-anchor="middle" font-size="18" font-weight="bold" fill="'+color+'">'+Math.round(score)+'</text></svg>'+
+      '<div class="gl">'+lbl+'</div></div>';
+  }
+
+  function renderCharts(i,r){
+    var h='<div class="iec-h3">Conversion Funnel</div><div class="iec-box">';
+    var steps=[['Impressions',i.impressions,100],
+      ['Clicks',i.clicks,i.impressions>0?(i.clicks/i.impressions)*100:0],
+      ['Add to Cart',i.addToCarts,i.clicks>0?(i.addToCarts/i.clicks)*100:0],
+      ['Checkout',i.initiateCheckouts,i.addToCarts>0?(i.initiateCheckouts/i.addToCarts)*100:0],
+      ['Purchase',i.purchases,i.initiateCheckouts>0?(i.purchases/i.initiateCheckouts)*100:0]];
+    var max=steps[0][1]||1;
+    steps.forEach(function(s,idx){var w=Math.max(4,(s[1]/max)*100);
+      h+='<div class="iec-fun"><span class="fl">'+s[0]+'</span><div class="ft"><div class="ff" style="width:'+w+'%;background:hsl('+(240-idx*40)+',70%,60%)">'+s[1].toLocaleString('en-IN')+'</div></div><span class="fp">'+(idx===0?'—':fmt(s[2],1)+'%')+'</span></div>';});
+    h+='</div>';
+    h+='<div class="iec-h3">Revenue Distribution</div><div class="iec-box">';
+    var dist=[['COGS',r.cogs],['Shipping',r.shippingCosts],['COD',r.codCosts],['Gateway+GST',r.gatewayFees+r.gstFees],['Ads',r.advertisingCosts],['RTO',r.rtoLosses],['Profit',Math.max(0,r.netProfit)]];
+    var cols=['#6366f1','#8b5cf6','#ec4899','#f59e0b','#10b981','#3b82f6','#ef4444'];
+    dist.forEach(function(d,idx){var w=r.grossRevenue>0?(d[1]/r.grossRevenue)*100:0;
+      h+='<div class="iec-bar"><span class="bl">'+d[0]+'</span><div class="bt"><div class="bf" style="width:'+w+'%;background:'+cols[idx]+'"></div></div><span class="bv">'+cur(d[1])+'</span></div>';});
+    h+='</div>';
+    root.querySelector('#iec-tab-charts').innerHTML=h;
+  }
+
+  function recommendations(i,r){
+    var recs=[];
+    if(r.ctr>0&&r.ctr<1)recs.push(['critical','CTR is Critically Low','Your CTR of '+fmt(r.ctr,2)+'% is extremely low. Industry benchmark for Indian ecom is 1.5-3%.','Test 3-5 new ad creatives with strong hooks.']);
+    else if(r.ctr>=1&&r.ctr<1.5)recs.push(['warning','CTR Below Average','Your CTR of '+fmt(r.ctr,2)+'% is below the 1.5-3% benchmark.','A/B test headlines and visuals.']);
+    if(r.roas<r.breakEvenROAS&&r.roas>0)recs.push(['critical','Campaigns Are Losing Money','Your ROAS of '+fmt(r.roas,2)+'x is below break-even ROAS of '+fmt(r.breakEvenROAS,2)+'x.','Target a CPA below '+cur(r.breakEvenCPA)+' or add upsells.']);
+    else if(r.roas>=r.breakEvenROAS&&r.roas<r.breakEvenROAS*1.3)recs.push(['warning','ROAS Near Break-Even','Your ROAS of '+fmt(r.roas,2)+'x is barely above break-even.','Pause underperforming ad sets, scale winners.']);
+    else if(r.roas>=r.breakEvenROAS*1.5)recs.push(['success','Strong ROAS — Scale','Your ROAS of '+fmt(r.roas,2)+'x is well above break-even.','Increase budget 20-30% on top ad sets.']);
+    if(i.conversionRate>0&&i.conversionRate<1)recs.push(['critical','Conversion Rate Too Low','Your '+fmt(i.conversionRate,2)+'% rate is critically low. Indian D2C avg is 1.5-3%.','Add reviews, trust badges, clearer CTAs.']);
+    else if(i.conversionRate>=1&&i.conversionRate<2)recs.push(['warning','Conversion Below Average','At '+fmt(i.conversionRate,2)+'%, below 2-3% benchmark.','Test urgency elements, simplify checkout.']);
+    var shipPct=r.grossRevenue>0?(r.shippingCosts/r.grossRevenue)*100:0;
+    if(shipPct>15)recs.push(['critical','Shipping Eating Margins','Shipping is '+fmt(shipPct,1)+'% of revenue — above 8-12% benchmark.','Negotiate rates with Delhivery/Shiprocket.']);
+    else if(shipPct>10)recs.push(['warning','Shipping Above Benchmark','Shipping is '+fmt(shipPct,1)+'% of revenue.','Offer free shipping above ₹599 to raise AOV.']);
+    if(i.rtoRate>30)recs.push(['critical','RTO Rate Dangerously High','Your '+fmt(i.rtoRate,1)+'% RTO rate costs '+cur(r.rtoLosses)+' per cycle.','Add NDR calling + prepaid discounts.']);
+    else if(i.rtoRate>20)recs.push(['warning','RTO Needs Attention','Your '+fmt(i.rtoRate,1)+'% RTO rate is above average.','Offer ₹50-100 prepaid discount.']);
+    if(r.profitMarginPercent<0)recs.push(['critical','Operating at a Loss','Net margin is '+fmt(r.profitMarginPercent,1)+'%. Each order loses '+cur(Math.abs(r.netProfitPerOrder))+'.','Stop scaling ads, restructure costs.']);
+    else if(r.profitMarginPercent>30)recs.push(['success','Excellent Margins — Scale','Your '+fmt(r.profitMarginPercent,1)+'% margin is exceptional.','Reinvest 40-50% of profit into ads.']);
+    return recs.slice(0,7);
+  }
+
+  function summary(r,i){
+    if(r.netProfit<0)return 'Your business is operating at a loss of '+cur(Math.abs(r.netProfit))+'. Primary drivers: '+(r.advertisingCosts>r.cogs?'high ad costs':'high product costs')+' and '+(i.rtoRate>20?'elevated RTO':'thin margins')+'. Restructure before scaling.';
+    if(r.profitMarginPercent<10)return 'Marginally profitable at '+fmt(r.profitMarginPercent,1)+'% margin. Little buffer — improve conversion and cut variable costs before scaling.';
+    if(r.profitMarginPercent<25)return 'Solid profitability at '+fmt(r.profitMarginPercent,1)+'% margin with '+fmt(r.roas,2)+'x ROAS. Push margins above 25% before aggressive scaling.';
+    return 'Excellent health! '+fmt(r.profitMarginPercent,1)+'% margins and '+fmt(r.roas,2)+'x ROAS. Time to scale advertising aggressively.';
+  }
+
+  function renderAI(i,r){
+    var cogsP=r.grossRevenue>0?(r.cogs/r.grossRevenue)*100:0;
+    var shipP=r.grossRevenue>0?(r.shippingCosts/r.grossRevenue)*100:0;
+    var adP=r.grossRevenue>0?(r.advertisingCosts/r.grossRevenue)*100:0;
+    var h='<div class="iec-summary"><div style="font-weight:700;margin-bottom:8px">📊 Business Health Summary</div><div style="font-size:13px;color:var(--mutfg)">'+summary(r,i)+'</div>';
+    h+='<div style="display:flex;gap:16px;margin-top:12px;text-align:center"><div style="flex:1"><div style="font-size:11px;color:var(--mutfg)">COGS %</div><div style="font-weight:700">'+fmt(cogsP,1)+'%</div></div><div style="flex:1"><div style="font-size:11px;color:var(--mutfg)">Shipping %</div><div style="font-weight:700">'+fmt(shipP,1)+'%</div></div><div style="flex:1"><div style="font-size:11px;color:var(--mutfg)">Ad Spend %</div><div style="font-weight:700">'+fmt(adP,1)+'%</div></div></div></div>';
+    h+='<div class="iec-h3">⚡ Top Recommendations</div>';
+    var recs=recommendations(i,r);
+    if(recs.length===0)h+='<div class="iec-rec success"><div class="rt">All metrics look excellent!</div><div class="rd">Keep monitoring and scale up.</div></div>';
+    recs.forEach(function(rec){h+='<div class="iec-rec '+rec[0]+'"><div class="rt">'+rec[1]+'</div><div class="rd">'+rec[2]+'</div><div class="ra">➤ '+rec[3]+'</div></div>';});
+    h+='<div class="iec-h3">Growth Forecast</div><div class="iec-simout">';
+    h+='<div><div class="so">Current</div><div class="sv" style="color:'+(r.netProfit>=0?'#16a34a':'#dc2626')+'">'+cur(r.netProfit)+'</div></div>';
+    h+='<div><div class="so">+30% Growth</div><div class="sv">'+cur(r.netProfit*1.3)+'</div></div>';
+    h+='<div><div class="so">+70% Growth</div><div class="sv">'+cur(r.netProfit*1.7)+'</div></div></div>';
+    root.querySelector('#iec-tab-ai').innerHTML=h;
+  }
+
+  function slider(id,lbl,val,min,max,step,suffix,desc){
+    return '<div class="iec-slider"><div class="sh"><label>'+lbl+'</label><span>'+(val>0?'+':'')+val+suffix+'</span></div>'+
+      '<input type="range" data-sim="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'">'+
+      '<div class="sd">'+desc+'</div></div>';
+  }
+
+  function renderSim(i,base){
+    var si={};for(var k in i)si[k]=i[k];
+    si.conversionRate=i.conversionRate*(1+simState.cr/100);
+    si.sellingPrice=i.sellingPrice+simState.aov;
+    si.shippingCostPerOrder=i.shippingCostPerOrder*(1-simState.ship/100);
+    si.clicks=simState.cpc>0?Math.round(i.clicks*(1+simState.cpc/100)):i.clicks;
+    si.impressions=simState.ctr>0?Math.round(i.clicks/((i.impressions>0?i.clicks/i.impressions:0.02)*(1+simState.ctr/100))):i.impressions;
+    var sr=calculate(si);
+    var pd=sr.netProfit-base.netProfit,rd=sr.roas-base.roas,md=sr.profitMarginPercent-base.profitMarginPercent;
+    var h='<div class="iec-box"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div style="font-weight:700">🎚️ Growth Simulator</div><button class="iec-reset" id="iec-simreset">Reset</button></div>';
+    h+=slider('cr','Improve Conversion Rate',simState.cr,0,100,5,'%','Current: '+fmt(i.conversionRate,2)+'% → '+fmt(si.conversionRate,2)+'%');
+    h+=slider('aov','Increase AOV',simState.aov,0,500,10,'₹','Current: ₹'+i.sellingPrice+' → ₹'+(i.sellingPrice+simState.aov));
+    h+=slider('cpc','Reduce CPC',simState.cpc,0,50,5,'%','More clicks for the same budget');
+    h+=slider('ctr','Improve CTR',simState.ctr,0,100,5,'%','Better creatives = more clicks');
+    h+=slider('ship','Reduce Shipping Cost',simState.ship,0,50,5,'%','Current: ₹'+i.shippingCostPerOrder+' → ₹'+fmt(si.shippingCostPerOrder,0));
+    h+='</div>';
+    h+='<div class="iec-simout"><div><div class="so">Net Profit</div><div class="sv" style="color:'+(sr.netProfit>=0?'#16a34a':'#dc2626')+'">'+cur(sr.netProfit)+'</div>'+(pd!==0?'<div style="font-size:11px;color:'+(pd>0?'#16a34a':'#dc2626')+'">'+(pd>0?'+':'')+cur(pd)+'</div>':'')+'</div>';
+    h+='<div><div class="so">ROAS</div><div class="sv">'+fmt(sr.roas,2)+'x</div>'+(rd!==0?'<div style="font-size:11px;color:'+(rd>0?'#16a34a':'#dc2626')+'">'+(rd>0?'+':'')+fmt(rd,2)+'x</div>':'')+'</div>';
+    h+='<div><div class="so">Margin</div><div class="sv" style="color:var(--fg)">'+fmt(sr.profitMarginPercent,1)+'%</div>'+(md!==0?'<div style="font-size:11px;color:'+(md>0?'#16a34a':'#dc2626')+'">'+(md>0?'+':'')+fmt(md,1)+'%</div>':'')+'</div></div>';
+    root.querySelector('#iec-tab-sim').innerHTML=h;
+    root.querySelectorAll('[data-sim]').forEach(function(el){el.addEventListener('input',function(){simState[el.getAttribute('data-sim')]=parseFloat(el.value);renderSim(getInputs(),calculate(getInputs()));});});
+    var rb=root.querySelector('#iec-simreset');if(rb)rb.addEventListener('click',function(){simState={cr:0,aov:0,cpc:0,ctr:0,ship:0};renderSim(getInputs(),calculate(getInputs()));});
+  }
+
+  function update(){
+    var i=getInputs(),r=calculate(i);
+    if(activeTab==='results')renderResults(r);
+    else if(activeTab==='charts')renderCharts(i,r);
+    else if(activeTab==='ai')renderAI(i,r);
+    else if(activeTab==='sim')renderSim(i,r);
+  }
+
+  root.querySelectorAll('input,select').forEach(function(el){el.addEventListener('input',update);});
+  root.querySelectorAll('.iec-tab').forEach(function(t){t.addEventListener('click',function(){
+    activeTab=t.getAttribute('data-tab');
+    root.querySelectorAll('.iec-tab').forEach(function(x){x.classList.remove('iec-on');});
+    t.classList.add('iec-on');
+    ['results','charts','ai','sim'].forEach(function(name){root.querySelector('#iec-tab-'+name).style.display=name===activeTab?'block':'none';});
+    update();
+  });});
+  root.querySelector('#gatewayType').addEventListener('change',function(){
+    var t=this.value;if(t!=='custom'){root.querySelector('#gatewayFeePercent').value=GATEWAY_FEES[t];}update();
+  });
+
+  update();
+})();
+</script>
+<!-- ============ END OF CALCULATOR ============ -->
